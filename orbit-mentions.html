@@ -1,0 +1,59 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<title>Orbit Mentions</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#100d18;font-family:Georgia,"Palatino Linotype",serif;font-style:italic}
+.stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#292039 0%,#171321 48%,#0c0a12 100%);isolation:isolate}
+.mention{position:absolute;left:50%;top:50%;white-space:nowrap;text-decoration:none;cursor:pointer;transform:translate(-50%,-50%);padding:5px 8px;border-radius:999px;color:#f4eaff;background:rgba(43,34,58,.9);border:1px solid rgba(202,174,235,.2);box-shadow:0 6px 22px rgba(0,0,0,.3);font-family:Georgia,"Palatino Linotype",serif;font-style:italic;font-size:clamp(10px,2.6vw,12px);font-weight:650;letter-spacing:-.01em;will-change:transform}
+.mention:focus-visible{outline:2px solid #e5caff;outline-offset:4px}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Clickable animated Instagram mentions"></main>
+<script>
+(() => {
+ const names = ["md_hamiz_04","gokul_offcxc._","rasith_xx_24","rayyan06_03","_.uxkxown_uxer","faxhzn_27","mdsaif._.2410","salman_._26","mr_a_b_d_._46","itz._hisham._","__.asim._07x","itz_san_thosh_04","siddhu._.36","smiley_boy_abinash","_khxlfxn._.21","naxvxen_200","marzellinii","saj_u_n__33","mhd_idrix_","itz___me_kabilan","just_i_am_sarvesh_25","_harix_1785","thirumaran.11","dhanzz____x7","_.iam_shohee","bhuvaneshh_8","classy.priyan","its_me_sandy96","_shanmu___46","lil.abhii_nazh.46","lyrical.boy_niru","kn_offcl","pr4winnnn.____45","mr_varthan_07","_sabhareesh__14","abibala069","varshan.15","_madhav_346","zew_.02","player__prasath__03","j.sakthivelafficial"];
+ const stage = document.getElementById('stage');
+ let items = [], last = performance.now();
+ function makeMention(name,i,total){
+   const el=document.createElement('a'); el.className='mention'; el.textContent='@'+name;
+   el.href='https://www.instagram.com/'+encodeURIComponent(name)+'/';
+   el.target='_blank'; el.rel='noopener noreferrer';
+   el.setAttribute('aria-label','Open Instagram profile for '+name);
+   stage.appendChild(el);
+   const angle=2*Math.PI*i/Math.max(total,1)+Math.random()*.55;
+   const bounds=stage.getBoundingClientRect();
+   const radiusX=Math.max(12,(bounds.width-el.offsetWidth)/2-8);
+   const radiusY=Math.max(12,(bounds.height-el.offsetHeight)/2-12);
+   return {el,phase:angle,speed:.20+Math.random()*.10,
+     radiusX:radiusX*(.88+Math.random()*.10),
+     radiusY:radiusY*(.88+Math.random()*.10),
+     wobble:Math.random()*Math.PI*2,wobbleSpeed:.16+Math.random()*.12,
+     direction:Math.random()<.5?-1:1,wave:1.12+Math.random()*.28,
+     depth:.96+Math.random()*.08};
+ }
+ items=names.map((name,i)=>makeMention(name,i,names.length));
+ function animate(now){
+   const dt=Math.min((now-last)/1000,.05);last=now;
+   items.forEach(item=>{
+     item.phase+=dt*item.speed*item.direction;item.wobble+=dt*item.wobbleSpeed;
+     const mod=1+.025*Math.sin(item.wobble);
+     const x=Math.cos(item.phase)*item.radiusX*mod;
+     const y=Math.sin(item.phase*item.wave+item.wobble*.22)*item.radiusY*mod;
+     const scale=item.depth+.018*Math.sin(item.phase+item.wobble);
+     item.el.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${scale})`;
+   });
+   requestAnimationFrame(animate);
+ }
+ requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
+```
