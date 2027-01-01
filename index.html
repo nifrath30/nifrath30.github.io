@@ -1,26 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<meta name="google-site-verification" content="BMhIwjGxc-hEesiyBbMb2D8qyS_xSLR-FXUKRTgBKSc">
 
-    <meta name="google-site-verification" content="BMhIwjGxc-hEesiyBbMb2D8qyS_xSLR-FXUKRTgBKSc">
+<title>Nifrath | Orbit Mentions</title>
 
-    <title>Nifrath</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+body {
+    background: #100d18;
+    font-family: Georgia, "Times New Roman", serif;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+.stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #21172f 0%, #100d18 65%, #09070e 100%);
+}
 
+.mention {
+    position: absolute;
+    display: block;
+    padding: 5px 8px;
+    border: 1px solid rgba(205, 180, 255, 0.16);
+    border-radius: 7px;
+    background: rgba(35, 25, 49, 0.72);
+    color: #e5d5ff;
+    font-size: clamp(10px, 2.6vw, 12px);
+    font-style: italic;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s, background 0.2s;
+}
+
+.mention:hover {
+    color: #ffffff;
+    background: rgba(105, 75, 145, 0.85);
+    border-color: rgba(220, 195, 255, 0.5);
+}
+</style>
 </head>
 
 <body>
 
-</body>
+<main class="stage" id="stage" aria-label="Clickable animated Instagram mentions"></main>
 
+<script>
+"use strict";
+
+const usernames = [
+    "md_hamiz_04",
+    "gokul_offcxc._",
+    "rasith_xx_24",
+    "rayyan06_03",
+    "_.uxkxown_uxer",
+    "faxhzn_27",
+    "mdsaif._.2410",
+    "salman_._26",
+    "mr_a_b_d_._46",
+    "itz._hisham._",
+    "__.asim._07x",
+    "itz_san_thosh_04",
+    "siddhu._.36",
+    "smiley_boy_abinash",
+    "_khxlfxn._.21",
+    "naxvxen_200",
+    "marzellinii",
+    "saj_u_n__33",
+    "mhd_idrix_",
+    "itz___me_kabilan",
+    "just_i_am_sarvesh_25",
+    "_harix_1785",
+    "thirumaran.11",
+    "dhanzz____x7",
+    "_.iam_shohee",
+    "bhuvaneshh_8",
+    "classy.priyan",
+    "its_me_sandy96",
+    "_shanmu___46",
+    "lil.abhii_nazh.46",
+    "lyrical.boy_niru",
+    "kn_offcl",
+    "pr4winnnn.____45",
+    "mr_varthan_07",
+    "_sabhareesh__14",
+    "abibala069",
+    "varshan.15",
+    "_madhav_346",
+    "zew_.02",
+    "player__prasath__03",
+    "j.sakthivelafficial"
+];
+
+const stage = document.getElementById("stage");
+const mentions = [];
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function createMentions() {
+    usernames.forEach((username) => {
+        const link = document.createElement("a");
+
+        link.className = "mention";
+        link.textContent = "@" + username;
+        link.href = "https://www.instagram.com/" +
+            encodeURIComponent(username) + "/";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "Open Instagram profile of " + username);
+
+        stage.appendChild(link);
+
+        mentions.push({
+            element: link,
+            x: 0,
+            y: 0,
+            vx: random(-0.30, 0.30),
+            vy: random(-0.30, 0.30),
+            speed: random(0.20, 0.30)
+        });
+    });
+
+    positionMentions();
+}
+
+function positionMentions() {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+
+    mentions.forEach((item) => {
+        const element = item.element;
+
+        const maxX = Math.max(0, width - element.offsetWidth);
+        const maxY = Math.max(0, height - element.offsetHeight);
+
+        item.x = random(0, maxX);
+        item.y = random(0, maxY);
+
+        const angle = random(0, Math.PI * 2);
+
+        item.vx = Math.cos(angle) * item.speed;
+        item.vy = Math.sin(angle) * item.speed;
+
+        element.style.left = item.x + "px";
+        element.style.top = item.y + "px";
+    });
+}
+
+function animate() {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+
+    mentions.forEach((item) => {
+        const element = item.element;
+
+        const maxX = Math.max(0, width - element.offsetWidth);
+        const maxY = Math.max(0, height - element.offsetHeight);
+
+        item.x += item.vx;
+        item.y += item.vy;
+
+        if (item.x <= 0 || item.x >= maxX) {
+            item.vx *= -1;
+            item.x = Math.max(0, Math.min(item.x, maxX));
+        }
+
+        if (item.y <= 0 || item.y >= maxY) {
+            item.vy *= -1;
+            item.y = Math.max(0, Math.min(item.y, maxY));
+        }
+
+        element.style.left = item.x + "px";
+        element.style.top = item.y + "px";
+    });
+
+    requestAnimationFrame(animate);
+}
+
+createMentions();
+animate();
+
+window.addEventListener("resize", positionMentions);
+</script>
+
+</body>
 </html>
